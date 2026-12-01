@@ -3,85 +3,214 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Apex Rider Terms of Service</title>
+<title>Apex Rider Terms of Service | HSCGames</title>
+<meta name="description" content="The terms that apply to playing Apex Rider and making in-app purchases.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d0f13">
 <style>
-  :root { --bg: #ffffff; --text: #1d1f23; --muted: #5b616b; --accent: #e8501a; --line: #e3e5e8; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #111317; --text: #e9ebee; --muted: #a2a8b2; --accent: #ff6a2b; --line: #2a2e35; } }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
-  h1 { font-size: 28px; margin: 0 0 4px; }
-  h2 { font-size: 19px; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
-  .date { color: var(--muted); margin: 0 0 24px; }
-  a { color: var(--accent); }
-  ul { padding-left: 22px; }
-  li { margin: 4px 0; }
+  :root {
+    --bg: #f6f6f7; --surface: #ffffff; --text: #16181c; --muted: #565c66; --line: #e2e4e8;
+    --accent: #e8501a; --accent-ink: #b63c0e; --accent-soft: #fde9e0;
+    --hero-bg: #0d0f13; --hero-text: #f3f4f6; --hero-muted: #b4bac4;
+    --radius: 16px;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --surface: #171a20; --text: #e9ebef; --muted: #a3a9b3; --line: #2a2e36;
+      --accent: #ff6a2b; --accent-ink: #ff7d45; --accent-soft: #2b1a12;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--font); }
+  a { color: var(--accent-ink); text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  .skip { position: absolute; left: 16px; top: -100px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: var(--accent); color: #140700; font-weight: 700; text-decoration: none; }
+  .skip:focus { top: 12px; }
+
+  /* Header */
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(13,15,19,.92); color: var(--hero-text); border-bottom: 1px solid rgba(255,255,255,.08); }
+  @supports (backdrop-filter: blur(8px)) { .site-header { background: rgba(13,15,19,.78); backdrop-filter: saturate(140%) blur(10px); } }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.125rem; letter-spacing: -.01em; }
+  .brand svg { width: 30px; height: 30px; flex: none; }
+  .brand span b { color: #ff6a2b; font-weight: 800; }
+  .nav ul { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .nav a { display: block; padding: 8px 10px; border-radius: 8px; color: #d9dde3; text-decoration: none; font-weight: 600; font-size: .9375rem; }
+  .nav a:hover { color: #fff; background: rgba(255,255,255,.08); }
+  .nav a[aria-current="page"] { color: #fff; box-shadow: inset 0 -2px 0 #ff6a2b; border-radius: 0; }
+
+  /* Page title band */
+  .page-head { position: relative; overflow: hidden; background: var(--hero-bg); color: var(--hero-text); }
+  .page-head::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 80% at 90% 0%, rgba(255,106,43,.25), transparent 70%); }
+  .page-head .wrap { position: relative; padding-top: 40px; padding-bottom: 40px; }
+  .crumb { margin: 0 0 10px; color: #ffb08c; font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .crumb a { color: inherit; text-decoration: none; }
+  .crumb a:hover { text-decoration: underline; }
+  .page-head h1 { margin: 0 0 8px; font-size: clamp(1.875rem, 7vw, 2.75rem); line-height: 1.1; letter-spacing: -.02em; }
+  .date { margin: 0; color: var(--hero-muted); }
+
+  /* Legal layout */
+  .legal { display: grid; gap: 24px; padding-top: 32px; padding-bottom: 64px; }
+  @media (min-width: 1000px) { .legal { grid-template-columns: 240px minmax(0, 1fr); gap: 48px; align-items: start; } }
+  .toc { padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font-size: .9375rem; }
+  @media (min-width: 1000px) { .toc { position: sticky; top: 84px; max-height: calc(100vh - 104px); overflow: auto; } }
+  .toc h2 { margin: 0 0 8px; color: var(--muted); font-size: .8125rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .toc ol { margin: 0; padding-left: 20px; }
+  .toc li { margin: 4px 0; }
+  .toc li::marker { color: var(--muted); }
+  .toc a { color: var(--text); text-decoration: none; }
+  .toc a:hover { color: var(--accent-ink); text-decoration: underline; }
+  .doc { max-width: 70ch; font-size: 1.0625rem; line-height: 1.7; }
+  .doc > p:first-child { margin-top: 0; font-size: 1.125rem; }
+  .doc h2 { margin: 40px 0 10px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 1.375rem; line-height: 1.3; letter-spacing: -.01em; scroll-margin-top: 80px; }
+  .doc p { margin: 0 0 14px; }
+  .doc ul { margin: 0 0 16px; padding-left: 22px; }
+  .doc li { margin: 8px 0; }
+  .doc li::marker { color: var(--accent); }
+  .doc a { overflow-wrap: anywhere; }
+  .doc strong { font-weight: 700; }
+
+  /* Footer */
+  .site-footer { border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: .9375rem; }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-top: 28px; padding-bottom: 28px; }
+  .site-footer p { margin: 0; }
+  .site-footer ul { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
+  .site-footer a { color: var(--text); text-decoration: none; font-weight: 600; }
+  .site-footer a:hover { color: var(--accent-ink); text-decoration: underline; }
+  @media (max-width: 420px) { .nav a { padding: 8px 7px; font-size: .875rem; } .brand { font-size: 1rem; } .brand svg { width: 26px; height: 26px; } }
+  @media print { .site-header, .toc, .site-footer, .skip { display: none; } .page-head { background: none; color: #000; } .date { color: #000; } }
 </style>
 </head>
 <body>
-<main>
-<h1>Apex Rider Terms of Service</h1>
-<p class="date">Effective date: 22 November 2026</p>
+<a class="skip" href="#main">Skip to content</a>
 
-<p>These terms apply to the mobile game <strong>Apex Rider</strong> ("the game", "we", "us"), published by HSCGames. By downloading or playing the game you agree to them. If you do not agree, please do not use the game.</p>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="HSCGames home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#ff6a2b"/><path d="M9 23 15 9h3l-6 14zm6 0 6-14h3l-6 14z" fill="#160700"/></svg>
+      <span>HSC<b>Games</b></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html#apex-rider">Apex Rider</a></li>
+        <li><a href="privacy-policy.html">Privacy</a></li>
+        <li><a href="terms-of-service.html" aria-current="page">Terms</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-<h2>Who can play</h2>
-<p>The game is meant for players aged 13 and over. If you are under the age of majority where you live, a parent or guardian must agree to these terms and to any purchase made on your device.</p>
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html">HSCGames</a> / Terms</p>
+      <h1>Apex Rider Terms of Service</h1>
+      <p class="date">Effective date: 22 November 2026</p>
+    </div>
+  </div>
 
-<h2>Your licence to play</h2>
-<p>We give you a personal, non-exclusive, non-transferable and revocable licence to install the game and play it on your own devices, for your own entertainment. You may not:</p>
-<ul>
-  <li>copy, sell, rent or redistribute the game or any part of it;</li>
-  <li>reverse-engineer, decompile or modify the game, except where the law expressly allows it;</li>
-  <li>use cheats, bots, hacks or any tool that changes the game or fakes purchases, rewards or ad views;</li>
-  <li>use the game in any way that breaks the law or harms other people.</li>
-</ul>
-<p>The game, including its code, graphics, sounds, names and logos, belongs to us or our licensors and is protected by law.</p>
+  <div class="wrap legal">
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ol>
+        <li><a href="#who-can-play">Who can play</a></li>
+        <li><a href="#your-licence-to-play">Your licence to play</a></li>
+        <li><a href="#in-game-currency-and-items">In-game currency and items</a></li>
+        <li><a href="#purchases">Purchases</a></li>
+        <li><a href="#refunds">Refunds</a></li>
+        <li><a href="#ads">Ads</a></li>
+        <li><a href="#changes-to-the-game">Changes to the game</a></li>
+        <li><a href="#play-safely">Play safely</a></li>
+        <li><a href="#no-warranty">No warranty</a></li>
+        <li><a href="#limitation-of-liability">Limitation of liability</a></li>
+        <li><a href="#ending-your-use">Ending your use</a></li>
+        <li><a href="#governing-law">Governing law</a></li>
+        <li><a href="#changes-to-these-terms">Changes to these terms</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </nav>
 
-<h2>In-game currency and items</h2>
-<ul>
-  <li>The game uses virtual cash and diamonds. You can earn them by playing, from daily bonuses and reward videos, or buy diamonds with real money.</li>
-  <li>Virtual cash, diamonds and items have no real-world value. You cannot exchange them for money or anything of value, transfer them to another player, or sell them.</li>
-  <li>Virtual currency and items are a licence to use them in the game, not property you own. We may change their prices, rewards and uses as the game is updated.</li>
-</ul>
+    <article class="doc">
+      <p>These terms apply to the mobile game <strong>Apex Rider</strong> ("the game", "we", "us"), published by HSCGames. By downloading or playing the game you agree to them. If you do not agree, please do not use the game.</p>
 
-<h2>Purchases</h2>
-<ul>
-  <li>The game offers optional purchases: the VIP Bundle, Double Cash, Remove Ads, Extra Revive and diamond packs. Prices are shown in the store before you buy.</li>
-  <li>All payments are made through <strong>Google Play</strong> and are subject to the <a href="https://play.google.com/about/play-terms/">Google Play Terms of Service</a>. We never receive your card or payment details.</li>
-  <li><strong>Lasting purchases</strong> (VIP Bundle, Double Cash, Remove Ads, Extra Revive) are linked to your Google account. They are restored automatically, or with <strong>Restore purchases</strong> in the store, after a reinstall or on another device signed in to the same account.</li>
-  <li><strong>Diamonds</strong> are added to your game when bought and are used up when spent. Your progress, including diamonds, is saved on your device; diamonds are not restored if you reset your progress, clear the game's data or uninstall it.</li>
-  <li>Remove Ads and VIP turn off the full-screen ads between rides. Reward videos stay available if you choose to watch them.</li>
-</ul>
+      <h2 id="who-can-play">Who can play</h2>
+      <p>The game is meant for players aged 13 and over. If you are under the age of majority where you live, a parent or guardian must agree to these terms and to any purchase made on your device.</p>
 
-<h2>Refunds</h2>
-<p>Refunds are handled by Google Play under its refund policy. You can request one from your Google Play order history. If Google refunds a purchase, we may remove the item or currency it delivered. Nothing in these terms limits any rights you have under the consumer laws of your country.</p>
+      <h2 id="your-licence-to-play">Your licence to play</h2>
+      <p>We give you a personal, non-exclusive, non-transferable and revocable licence to install the game and play it on your own devices, for your own entertainment. You may not:</p>
+      <ul>
+        <li>copy, sell, rent or redistribute the game or any part of it;</li>
+        <li>reverse-engineer, decompile or modify the game, except where the law expressly allows it;</li>
+        <li>use cheats, bots, hacks or any tool that changes the game or fakes purchases, rewards or ad views;</li>
+        <li>use the game in any way that breaks the law or harms other people.</li>
+      </ul>
+      <p>The game, including its code, graphics, sounds, names and logos, belongs to us or our licensors and is protected by law.</p>
 
-<h2>Ads</h2>
-<p>The game shows ads through Google AdMob, including reward videos that you choose to watch and occasional full-screen ads between rides. How ad data is handled is explained in our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+      <h2 id="in-game-currency-and-items">In-game currency and items</h2>
+      <ul>
+        <li>The game uses virtual cash and diamonds. You can earn them by playing, from daily bonuses and reward videos, or buy diamonds with real money.</li>
+        <li>Virtual cash, diamonds and items have no real-world value. You cannot exchange them for money or anything of value, transfer them to another player, or sell them.</li>
+        <li>Virtual currency and items are a licence to use them in the game, not property you own. We may change their prices, rewards and uses as the game is updated.</li>
+      </ul>
 
-<h2>Changes to the game</h2>
-<p>We may update, change or remove features, content, rewards or prices, and we may stop offering the game, at any time. We will try to give notice of major changes through the game or its store page. If the game is discontinued, unused virtual currency and items cannot be refunded except where the law requires it.</p>
+      <h2 id="purchases">Purchases</h2>
+      <ul>
+        <li>The game offers optional purchases: the VIP Bundle, Double Cash, Remove Ads, Extra Revive and diamond packs. Prices are shown in the store before you buy.</li>
+        <li>All payments are made through <strong>Google Play</strong> and are subject to the <a href="https://play.google.com/about/play-terms/">Google Play Terms of Service</a>. We never receive your card or payment details.</li>
+        <li><strong>Lasting purchases</strong> (VIP Bundle, Double Cash, Remove Ads, Extra Revive) are linked to your Google account. They are restored automatically, or with <strong>Restore purchases</strong> in the store, after a reinstall or on another device signed in to the same account.</li>
+        <li><strong>Diamonds</strong> are added to your game when bought and are used up when spent. Your progress, including diamonds, is saved on your device; diamonds are not restored if you reset your progress, clear the game's data or uninstall it.</li>
+        <li>Remove Ads and VIP turn off the full-screen ads between rides. Reward videos stay available if you choose to watch them.</li>
+      </ul>
 
-<h2>Play safely</h2>
-<p>Apex Rider is a game. Its riding is not a guide to real-world riding. Never play while riding, driving or doing anything that needs your attention, and always follow the traffic laws where you are.</p>
+      <h2 id="refunds">Refunds</h2>
+      <p>Refunds are handled by Google Play under its refund policy. You can request one from your Google Play order history. If Google refunds a purchase, we may remove the item or currency it delivered. Nothing in these terms limits any rights you have under the consumer laws of your country.</p>
 
-<h2>No warranty</h2>
-<p>The game is provided "as is" and "as available". We do not promise that it will be free of errors, always available, or compatible with every device. To the extent the law allows, we disclaim all warranties not stated in these terms.</p>
+      <h2 id="ads">Ads</h2>
+      <p>The game shows ads through Google AdMob, including reward videos that you choose to watch and occasional full-screen ads between rides. How ad data is handled is explained in our <a href="privacy-policy.html">Privacy Policy</a>.</p>
 
-<h2>Limitation of liability</h2>
-<p>To the extent the law allows, we are not liable for any indirect or consequential loss, or for loss of data or progress, arising from your use of the game. Our total liability to you for any claim is limited to the amount you paid for the game's purchases in the 12 months before the claim. Nothing in these terms excludes liability that cannot be excluded by law.</p>
+      <h2 id="changes-to-the-game">Changes to the game</h2>
+      <p>We may update, change or remove features, content, rewards or prices, and we may stop offering the game, at any time. We will try to give notice of major changes through the game or its store page. If the game is discontinued, unused virtual currency and items cannot be refunded except where the law requires it.</p>
 
-<h2>Ending your use</h2>
-<p>You can stop playing at any time by uninstalling the game. We may suspend or end your access to the game, or remove items, if you break these terms, for example by cheating or faking purchases.</p>
+      <h2 id="play-safely">Play safely</h2>
+      <p>Apex Rider is a game. Its riding is not a guide to real-world riding. Never play while riding, driving or doing anything that needs your attention, and always follow the traffic laws where you are.</p>
 
-<h2>Governing law</h2>
-<p>These terms are governed by the laws of India, and the courts of India have jurisdiction over any dispute. If you live in the European Union or another country whose consumer laws give you rights that cannot be waived, you keep those rights and may also bring a claim in your own country's courts.</p>
+      <h2 id="no-warranty">No warranty</h2>
+      <p>The game is provided "as is" and "as available". We do not promise that it will be free of errors, always available, or compatible with every device. To the extent the law allows, we disclaim all warranties not stated in these terms.</p>
 
-<h2>Changes to these terms</h2>
-<p>We may update these terms when the game changes. The effective date above shows when they last changed. Continuing to play after a change means you accept the updated terms.</p>
+      <h2 id="limitation-of-liability">Limitation of liability</h2>
+      <p>To the extent the law allows, we are not liable for any indirect or consequential loss, or for loss of data or progress, arising from your use of the game. Our total liability to you for any claim is limited to the amount you paid for the game's purchases in the 12 months before the claim. Nothing in these terms excludes liability that cannot be excluded by law.</p>
 
-<h2>Contact</h2>
-<p>Questions about these terms or a purchase: <a href="mailto:hscgames.support@gmail.com">hscgames.support@gmail.com</a></p>
+      <h2 id="ending-your-use">Ending your use</h2>
+      <p>You can stop playing at any time by uninstalling the game. We may suspend or end your access to the game, or remove items, if you break these terms, for example by cheating or faking purchases.</p>
+
+      <h2 id="governing-law">Governing law</h2>
+      <p>These terms are governed by the laws of India, and the courts of India have jurisdiction over any dispute. If you live in the European Union or another country whose consumer laws give you rights that cannot be waived, you keep those rights and may also bring a claim in your own country's courts.</p>
+
+      <h2 id="changes-to-these-terms">Changes to these terms</h2>
+      <p>We may update these terms when the game changes. The effective date above shows when they last changed. Continuing to play after a change means you accept the updated terms.</p>
+
+      <h2 id="contact">Contact</h2>
+      <p>Questions about these terms or a purchase: <a href="mailto:hscgames.support@gmail.com">hscgames.support@gmail.com</a></p>
+    </article>
+  </div>
 </main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 HSCGames. Independent mobile games for Android.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="terms-of-service.html" aria-current="page">Terms of Service</a></li>
+        <li><a href="mailto:hscgames.support@gmail.com">hscgames.support@gmail.com</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>

@@ -3,35 +3,240 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HSCGames</title>
+<title>HSCGames | Apex Rider</title>
+<meta name="description" content="HSCGames is an independent studio making mobile games for Android. Play Apex Rider, a realistic motorbike traffic-racing game.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d0f13">
 <style>
-  :root { --bg: #ffffff; --text: #1d1f23; --muted: #5b616b; --accent: #e8501a; --line: #e3e5e8; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #111317; --text: #e9ebee; --muted: #a2a8b2; --accent: #ff6a2b; --line: #2a2e35; } }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
-  h1 { font-size: 32px; margin: 0 0 4px; }
-  h2 { font-size: 21px; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
-  .tag { color: var(--muted); margin: 0 0 24px; }
-  a { color: var(--accent); }
-  ul { padding-left: 22px; }
-  li { margin: 4px 0; }
+  :root {
+    --bg: #f6f6f7; --surface: #ffffff; --text: #16181c; --muted: #565c66; --line: #e2e4e8;
+    --accent: #e8501a; --accent-ink: #b63c0e; --accent-soft: #fde9e0;
+    --hero-bg: #0d0f13; --hero-text: #f3f4f6; --hero-muted: #b4bac4;
+    --radius: 16px; --shadow: 0 1px 2px rgba(16,18,22,.06), 0 8px 24px rgba(16,18,22,.06);
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --surface: #171a20; --text: #e9ebef; --muted: #a3a9b3; --line: #2a2e36;
+      --accent: #ff6a2b; --accent-ink: #ff7d45; --accent-soft: #2b1a12;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--font); }
+  a { color: var(--accent-ink); text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  .skip { position: absolute; left: 16px; top: -100px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: var(--accent); color: #140700; font-weight: 700; text-decoration: none; }
+  .skip:focus { top: 12px; }
+
+  /* Header */
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(13,15,19,.92); color: var(--hero-text); border-bottom: 1px solid rgba(255,255,255,.08); }
+  @supports (backdrop-filter: blur(8px)) { .site-header { background: rgba(13,15,19,.78); backdrop-filter: saturate(140%) blur(10px); } }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.125rem; letter-spacing: -.01em; }
+  .brand svg { width: 30px; height: 30px; flex: none; }
+  .brand span b { color: #ff6a2b; font-weight: 800; }
+  .nav ul { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .nav a { display: block; padding: 8px 10px; border-radius: 8px; color: #d9dde3; text-decoration: none; font-weight: 600; font-size: .9375rem; }
+  .nav a:hover { color: #fff; background: rgba(255,255,255,.08); }
+  .nav a[aria-current="page"] { color: #fff; box-shadow: inset 0 -2px 0 #ff6a2b; border-radius: 0; }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; background: var(--hero-bg); color: var(--hero-text); }
+  .hero::before { content: ""; position: absolute; inset: 0; background:
+      radial-gradient(60% 55% at 85% 20%, rgba(255,106,43,.28), transparent 70%),
+      radial-gradient(50% 50% at 0% 100%, rgba(255,106,43,.12), transparent 70%); }
+  .hero .wrap { position: relative; display: grid; gap: 32px; padding-top: 48px; padding-bottom: 56px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 16px; padding: 6px 12px; border: 1px solid rgba(255,106,43,.45); border-radius: 999px; color: #ffb08c; font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .hero h1 { margin: 0 0 16px; font-size: clamp(2.5rem, 11vw, 4.5rem); line-height: 1; font-weight: 900; letter-spacing: -.03em; }
+  .hero h1 .accent { color: #ff6a2b; }
+  .lede { max-width: 34em; margin: 0 0 28px; color: var(--hero-muted); font-size: 1.125rem; }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .play-btn { display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px 12px 16px; border-radius: 14px; background: #ff6a2b; color: #160700; text-decoration: none; box-shadow: 0 10px 30px rgba(255,106,43,.35); transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+  .play-btn:hover { background: #ff7d45; transform: translateY(-1px); box-shadow: 0 14px 34px rgba(255,106,43,.45); }
+  .play-btn:focus-visible { outline-color: #fff; }
+  .play-btn svg { width: 30px; height: 30px; flex: none; }
+  .play-btn .small { display: block; font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; line-height: 1.2; }
+  .play-btn .big { display: block; font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+  .hero .note { margin: 0; color: var(--hero-muted); font-size: .875rem; }
+  .hero-art { width: 100%; max-width: 520px; justify-self: center; }
+  .hero-art svg { display: block; width: 100%; height: auto; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lane { animation: lane 1.1s linear infinite; }
+    @keyframes lane { to { stroke-dashoffset: -64; } }
+  }
+  @media (min-width: 860px) {
+    .hero .wrap { grid-template-columns: 1.1fr .9fr; align-items: center; padding-top: 80px; padding-bottom: 88px; }
+  }
+
+  /* Sections */
+  section { padding: 56px 0; }
+  .section-head { max-width: 40em; margin-bottom: 28px; }
+  .kicker { margin: 0 0 6px; color: var(--accent-ink); font-size: .8125rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  h2 { margin: 0 0 10px; font-size: clamp(1.625rem, 5vw, 2.25rem); line-height: 1.15; letter-spacing: -.02em; }
+  .section-head p:last-child { margin: 0; color: var(--muted); font-size: 1.0625rem; }
+  .features { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+  @media (min-width: 600px) { .features { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 980px) { .features { grid-template-columns: repeat(4, 1fr); } }
+  .card { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+  .card h3 { margin: 14px 0 6px; font-size: 1.125rem; line-height: 1.3; }
+  .card p { margin: 0; color: var(--muted); }
+  .icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-ink); }
+  .icon svg { width: 26px; height: 26px; }
+
+  .info { display: grid; gap: 16px; }
+  @media (min-width: 760px) { .info { grid-template-columns: 1fr 1fr; } }
+  .info .card h3 { margin-top: 0; }
+  .info .card p + p { margin-top: 10px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; }
+  .pill { display: inline-block; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); font-weight: 600; text-decoration: none; }
+  .pill:hover { border-color: var(--accent); color: var(--accent-ink); }
+  .mail { font-size: 1.0625rem; font-weight: 700; word-break: break-word; }
+
+  /* Footer */
+  .site-footer { border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: .9375rem; }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-top: 28px; padding-bottom: 28px; }
+  .site-footer p { margin: 0; }
+  .site-footer ul { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
+  .site-footer a { color: var(--text); text-decoration: none; font-weight: 600; }
+  .site-footer a:hover { color: var(--accent-ink); text-decoration: underline; }
+  @media (max-width: 420px) { .nav a { padding: 8px 7px; font-size: .875rem; } .brand { font-size: 1rem; } .brand svg { width: 26px; height: 26px; } }
 </style>
 </head>
 <body>
-<main>
-<h1>HSCGames</h1>
-<p class="tag">Independent mobile games for Android.</p>
+<a class="skip" href="#main">Skip to content</a>
 
-<h2>Apex Rider</h2>
-<p>A motorbike racing game: weave through traffic, finish missions, and upgrade your bikes.</p>
-<ul>
-  <li><a href="https://play.google.com/store/apps/details?id=com.apexrider.game">Get it on Google Play</a></li>
-  <li><a href="privacy-policy.html">Privacy Policy</a></li>
-  <li><a href="terms-of-service.html">Terms of Service</a></li>
-</ul>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="HSCGames home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#ff6a2b"/><path d="M9 23 15 9h3l-6 14zm6 0 6-14h3l-6 14z" fill="#160700"/></svg>
+      <span>HSC<b>Games</b></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html#apex-rider">Apex Rider</a></li>
+        <li><a href="privacy-policy.html">Privacy</a></li>
+        <li><a href="terms-of-service.html">Terms</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-<h2>Contact</h2>
-<p>Support and questions: <a href="mailto:hscgames.support@gmail.com">hscgames.support@gmail.com</a></p>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">HSCGames presents</p>
+        <h1 id="hero-title">Apex <span class="accent">Rider</span></h1>
+        <p class="lede">Realistic motorbike traffic racing for Android. Twist the throttle, weave through traffic at full speed and build the bike of your dreams.</p>
+        <div class="cta-row">
+          <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.apexrider.game">
+            <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="15" fill="#160700"/><path d="M12.5 9.5v13l11-6.5z" fill="#ff6a2b"/></svg>
+            <span><span class="small">Get it on</span><span class="big">Google Play</span></span>
+          </a>
+          <p class="note">Free to play, with optional in-app purchases.</p>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg viewBox="0 0 520 340" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f38"/><stop offset="1" stop-color="#171a20"/></linearGradient>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a2b" stop-opacity=".0"/><stop offset="1" stop-color="#ff6a2b" stop-opacity=".35"/></linearGradient>
+            <linearGradient id="streak" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6a2b" stop-opacity="0"/><stop offset="1" stop-color="#ff6a2b"/></linearGradient>
+          </defs>
+          <rect x="0" y="40" width="520" height="100" fill="url(#sky)"/>
+          <path d="M0 140h520" stroke="#ff6a2b" stroke-opacity=".6" stroke-width="2"/>
+          <path d="M235 140h50l235 200H0z" fill="url(#road)"/>
+          <path d="M235 140 0 340M285 140l235 200" stroke="#5b6270" stroke-width="3"/>
+          <path class="lane" d="M252 140 175 340M268 140l77 200" stroke="#f3f4f6" stroke-opacity=".8" stroke-width="4" stroke-dasharray="22 42"/>
+          <g fill="#3a404b"><rect x="232" y="168" width="20" height="14" rx="3"/><rect x="274" y="196" width="30" height="20" rx="4"/><rect x="180" y="232" width="44" height="28" rx="5"/></g>
+          <g fill="#ff3b1f"><rect x="234" y="177" width="4" height="2"/><rect x="246" y="177" width="4" height="2"/><rect x="277" y="210" width="6" height="3"/><rect x="295" y="210" width="6" height="3"/><rect x="184" y="252" width="8" height="4"/><rect x="212" y="252" width="8" height="4"/></g>
+          <g transform="translate(260 300)">
+            <ellipse cx="0" cy="34" rx="34" ry="6" fill="#000" fill-opacity=".45"/>
+            <rect x="-9" y="2" width="18" height="34" rx="8" fill="#0b0c0f"/>
+            <path d="M-20-4h40l-6 18h-28z" fill="#ff6a2b"/>
+            <path d="M-26-10h52" stroke="#d9dde3" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="0" cy="-22" r="12" fill="#16181c" stroke="#ff6a2b" stroke-width="3"/>
+            <rect x="-6" y="16" width="12" height="4" fill="#ff3b1f"/>
+          </g>
+          <g stroke="url(#streak)" stroke-width="3" stroke-linecap="round"><path d="M30 200h110"/><path d="M60 236h90"/><path d="M370 218h120"/><path d="M380 256h90"/></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="apex-rider" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">The game</p>
+        <h2 id="features-title">Built for speed</h2>
+        <p>Apex Rider puts you on a motorbike in busy traffic. Every ride is about nerve, timing and the perfect line.</p>
+      </div>
+      <ul class="features">
+        <li class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3 5 21M15 3l4 18M12 4v3M12 11v3M12 18v2"/></svg></div>
+          <h3>Race through traffic</h3>
+          <p>Weave through busy traffic at full throttle and keep your nerve as the speed climbs.</p>
+        </li>
+        <li class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg></div>
+          <h3>Missions and levels</h3>
+          <p>Work through missions, earn stars and unlock new challenges as you progress.</p>
+        </li>
+        <li class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h5l3-6h3l1 6M9 11h5M14 11l-2-4h-2"/></svg></div>
+          <h3>Upgrades and paint</h3>
+          <p>Collect bikes, upgrade their performance and give each one your own paint job.</p>
+        </li>
+        <li class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8S10.5 3 7.5 4 9 8 12 8zM12 8s1.5-5 4.5-4S15 8 12 8z"/></svg></div>
+          <h3>Daily rewards</h3>
+          <p>Come back for daily goals and a daily bonus streak that keeps your garage growing.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="info-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Good to know</p>
+        <h2 id="info-title">Support and policies</h2>
+      </div>
+      <div class="info">
+        <div class="card">
+          <h3>Ads, purchases and your data</h3>
+          <p>Apex Rider is free to play. It shows ads through Google AdMob and offers optional in-app purchases through Google Play Billing. Our policies explain what data is involved and the choices you have.</p>
+          <ul class="links">
+            <li><a class="pill" href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a class="pill" href="terms-of-service.html">Terms of Service</a></li>
+          </ul>
+        </div>
+        <div class="card" id="contact">
+          <h3>Contact us</h3>
+          <p>Questions, feedback or help with a purchase? Send us an email.</p>
+          <p><a class="mail" href="mailto:hscgames.support@gmail.com">hscgames.support@gmail.com</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 HSCGames. Independent mobile games for Android.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        <li><a href="terms-of-service.html">Terms of Service</a></li>
+        <li><a href="mailto:hscgames.support@gmail.com">hscgames.support@gmail.com</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>

@@ -3,87 +3,211 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Apex Rider Privacy Policy</title>
+<title>Apex Rider Privacy Policy | HSCGames</title>
+<meta name="description" content="How the Apex Rider mobile game handles your information, ads and in-app purchases.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d0f13">
 <style>
-  :root { --bg: #ffffff; --text: #1d1f23; --muted: #5b616b; --accent: #e8501a; --line: #e3e5e8; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #111317; --text: #e9ebee; --muted: #a2a8b2; --accent: #ff6a2b; --line: #2a2e35; } }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
-  h1 { font-size: 28px; margin: 0 0 4px; }
-  h2 { font-size: 19px; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
-  .date { color: var(--muted); margin: 0 0 24px; }
-  a { color: var(--accent); }
-  ul { padding-left: 22px; }
-  li { margin: 4px 0; }
+  :root {
+    --bg: #f6f6f7; --surface: #ffffff; --text: #16181c; --muted: #565c66; --line: #e2e4e8;
+    --accent: #e8501a; --accent-ink: #b63c0e; --accent-soft: #fde9e0;
+    --hero-bg: #0d0f13; --hero-text: #f3f4f6; --hero-muted: #b4bac4;
+    --radius: 16px;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --surface: #171a20; --text: #e9ebef; --muted: #a3a9b3; --line: #2a2e36;
+      --accent: #ff6a2b; --accent-ink: #ff7d45; --accent-soft: #2b1a12;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--font); }
+  a { color: var(--accent-ink); text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  .skip { position: absolute; left: 16px; top: -100px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: var(--accent); color: #140700; font-weight: 700; text-decoration: none; }
+  .skip:focus { top: 12px; }
+
+  /* Header */
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(13,15,19,.92); color: var(--hero-text); border-bottom: 1px solid rgba(255,255,255,.08); }
+  @supports (backdrop-filter: blur(8px)) { .site-header { background: rgba(13,15,19,.78); backdrop-filter: saturate(140%) blur(10px); } }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; font-size: 1.125rem; letter-spacing: -.01em; }
+  .brand svg { width: 30px; height: 30px; flex: none; }
+  .brand span b { color: #ff6a2b; font-weight: 800; }
+  .nav ul { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .nav a { display: block; padding: 8px 10px; border-radius: 8px; color: #d9dde3; text-decoration: none; font-weight: 600; font-size: .9375rem; }
+  .nav a:hover { color: #fff; background: rgba(255,255,255,.08); }
+  .nav a[aria-current="page"] { color: #fff; box-shadow: inset 0 -2px 0 #ff6a2b; border-radius: 0; }
+
+  /* Page title band */
+  .page-head { position: relative; overflow: hidden; background: var(--hero-bg); color: var(--hero-text); }
+  .page-head::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 80% at 90% 0%, rgba(255,106,43,.25), transparent 70%); }
+  .page-head .wrap { position: relative; padding-top: 40px; padding-bottom: 40px; }
+  .crumb { margin: 0 0 10px; color: #ffb08c; font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .crumb a { color: inherit; text-decoration: none; }
+  .crumb a:hover { text-decoration: underline; }
+  .page-head h1 { margin: 0 0 8px; font-size: clamp(1.875rem, 7vw, 2.75rem); line-height: 1.1; letter-spacing: -.02em; }
+  .date { margin: 0; color: var(--hero-muted); }
+
+  /* Legal layout */
+  .legal { display: grid; gap: 24px; padding-top: 32px; padding-bottom: 64px; }
+  @media (min-width: 1000px) { .legal { grid-template-columns: 240px minmax(0, 1fr); gap: 48px; align-items: start; } }
+  .toc { padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); font-size: .9375rem; }
+  @media (min-width: 1000px) { .toc { position: sticky; top: 84px; max-height: calc(100vh - 104px); overflow: auto; } }
+  .toc h2 { margin: 0 0 8px; color: var(--muted); font-size: .8125rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .toc ol { margin: 0; padding-left: 20px; }
+  .toc li { margin: 4px 0; }
+  .toc li::marker { color: var(--muted); }
+  .toc a { color: var(--text); text-decoration: none; }
+  .toc a:hover { color: var(--accent-ink); text-decoration: underline; }
+  .doc { max-width: 70ch; font-size: 1.0625rem; line-height: 1.7; }
+  .doc > p:first-child { margin-top: 0; font-size: 1.125rem; }
+  .doc h2 { margin: 40px 0 10px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 1.375rem; line-height: 1.3; letter-spacing: -.01em; scroll-margin-top: 80px; }
+  .doc p { margin: 0 0 14px; }
+  .doc ul { margin: 0 0 16px; padding-left: 22px; }
+  .doc li { margin: 8px 0; }
+  .doc li::marker { color: var(--accent); }
+  .doc a { overflow-wrap: anywhere; }
+  .doc strong { font-weight: 700; }
+
+  /* Footer */
+  .site-footer { border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: .9375rem; }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-top: 28px; padding-bottom: 28px; }
+  .site-footer p { margin: 0; }
+  .site-footer ul { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
+  .site-footer a { color: var(--text); text-decoration: none; font-weight: 600; }
+  .site-footer a:hover { color: var(--accent-ink); text-decoration: underline; }
+  @media (max-width: 420px) { .nav a { padding: 8px 7px; font-size: .875rem; } .brand { font-size: 1rem; } .brand svg { width: 26px; height: 26px; } }
+  @media print { .site-header, .toc, .site-footer, .skip { display: none; } .page-head { background: none; color: #000; } .date { color: #000; } }
 </style>
 </head>
 <body>
-<main>
-<h1>Apex Rider Privacy Policy</h1>
-<p class="date">Effective date: 22 November 2026</p>
+<a class="skip" href="#main">Skip to content</a>
 
-<p>This policy explains what information the mobile game <strong>Apex Rider</strong> ("the game", "we", "us") collects, how it is used, and the choices you have. Apex Rider is a motorbike racing game for Android, published by HSCGames.</p>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="HSCGames home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#ff6a2b"/><path d="M9 23 15 9h3l-6 14zm6 0 6-14h3l-6 14z" fill="#160700"/></svg>
+      <span>HSC<b>Games</b></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html#apex-rider">Apex Rider</a></li>
+        <li><a href="privacy-policy.html" aria-current="page">Privacy</a></li>
+        <li><a href="terms-of-service.html">Terms</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-<h2>Information the game stores on your device</h2>
-<p>The game saves your progress on your own device so that you can carry on where you left off. This save contains:</p>
-<ul>
-  <li>your in-game progress: levels, missions, stars, in-game cash and diamonds, bikes, upgrades and paint;</li>
-  <li>your daily goals, daily bonus streak, free rewards claimed today, garage income and ride records;</li>
-  <li>which purchases you own (for example VIP or Remove Ads), and a record of the diamond packs already delivered, so that a pack is never delivered twice;</li>
-  <li>your settings: graphics quality, speed units, steering, sensitivity and sound volumes.</li>
-</ul>
-<p>This information stays on your device. The game has no user accounts, and we do not send your save to any server or receive it ourselves.</p>
-<p>If you choose tilt steering, the game reads your phone's motion sensors to steer the bike. These readings are used only while you play and are never stored or sent anywhere.</p>
+<main id="main">
+  <div class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html">HSCGames</a> / Privacy</p>
+      <h1>Apex Rider Privacy Policy</h1>
+      <p class="date">Effective date: 22 November 2026</p>
+    </div>
+  </div>
 
-<h2>Advertising (Google AdMob)</h2>
-<p>The game shows ads through <strong>Google AdMob</strong>, a service of Google LLC. Ads appear in two ways: video ads that you choose to watch for a reward (to revive after a crash, or for free cash and diamonds), and occasional full-screen ads between rides. Buying <strong>Remove Ads</strong> or the <strong>VIP Bundle</strong> turns off the ads between rides. To show, measure and improve ads, and to prevent fraud, the Google Mobile Ads SDK in the game may collect and share with Google:</p>
-<ul>
-  <li>your device's advertising ID;</li>
-  <li>device and app information, such as device model, operating system version, app version and language;</li>
-  <li>your IP address and the approximate location derived from it;</li>
-  <li>information about the ads you see and how you interact with them, such as impressions, taps and video completions;</li>
-  <li>diagnostic information, such as crash and performance data for the ads SDK.</li>
-</ul>
-<p>Google uses this information as described in its policies:</p>
-<ul>
-  <li><a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a></li>
-  <li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
-  <li><a href="https://policies.google.com/technologies/ads">How Google uses advertising data</a></li>
-</ul>
-<p>Watching a reward video is always your choice. It plays only when you tap the button that offers it, and the reward is given when the video is complete.</p>
+  <div class="wrap legal">
+    <nav class="toc" aria-labelledby="toc-title">
+      <h2 id="toc-title">On this page</h2>
+      <ol>
+        <li><a href="#information-the-game-stores-on-your-device">Information the game stores on your device</a></li>
+        <li><a href="#advertising">Advertising (Google AdMob)</a></li>
+        <li><a href="#your-consent-and-choices">Your consent and choices</a></li>
+        <li><a href="#in-app-purchases">In-app purchases</a></li>
+        <li><a href="#children">Children</a></li>
+        <li><a href="#sharing-and-selling">Sharing and selling</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#changes-to-this-policy">Changes to this policy</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </nav>
 
-<h2>Your consent and choices</h2>
-<ul>
-  <li><strong>European Economic Area, UK and Switzerland:</strong> the first time you open the game, Google's consent message asks whether you agree to personalised ads. If you decline, Google may still show ads that are not personalised, using limited data.</li>
-  <li><strong>Changing your choice:</strong> where this applies, you can change it at any time with the <strong>Privacy options</strong> button in the game's Settings.</li>
-  <li><strong>Ad personalisation on your device:</strong> you can reset your advertising ID or opt out of personalised ads in your phone's settings (Settings &gt; Google &gt; Ads, or Settings &gt; Privacy &gt; Ads, depending on your device).</li>
-  <li><strong>Deleting your data:</strong> to delete your game progress, use <strong>Reset progress</strong> in the game's Settings, or uninstall the game. Purchases you own stay with your Google account and come back if you reinstall. Data held by Google for advertising and purchases is managed through your Google account and device settings.</li>
-</ul>
+    <article class="doc">
+      <p>This policy explains what information the mobile game <strong>Apex Rider</strong> ("the game", "we", "us") collects, how it is used, and the choices you have. Apex Rider is a motorbike racing game for Android, published by HSCGames.</p>
 
-<h2>In-app purchases</h2>
-<p>The game sells optional items for real money: the VIP Bundle, Double Cash, Remove Ads, Extra Revive and diamond packs. All payments are made through <strong>Google Play Billing</strong>, a service of Google LLC, and are covered by the <a href="https://play.google.com/about/play-terms/">Google Play Terms of Service</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
-<ul>
-  <li>We never receive your name, email address, card or other payment details.</li>
-  <li>Google Play tells the game which item was bought and gives it a purchase record (an order token signed by Google). The game checks that signature on your device, delivers the item, and then confirms the purchase with Google Play. Nothing is sent to our own servers.</li>
-  <li>Items you keep (VIP, Double Cash, Remove Ads, Extra Revive) are tied to your Google account, so the game restores them automatically, or with <strong>Restore purchases</strong> in the store, after a reinstall or on a new device.</li>
-  <li>Diamonds are used up when you spend them and are not restored if you reset your progress or uninstall the game.</li>
-  <li>Refunds are handled by Google Play under its refund policy.</li>
-</ul>
+      <h2 id="information-the-game-stores-on-your-device">Information the game stores on your device</h2>
+      <p>The game saves your progress on your own device so that you can carry on where you left off. This save contains:</p>
+      <ul>
+        <li>your in-game progress: levels, missions, stars, in-game cash and diamonds, bikes, upgrades and paint;</li>
+        <li>your daily goals, daily bonus streak, free rewards claimed today, garage income and ride records;</li>
+        <li>which purchases you own (for example VIP or Remove Ads), and a record of the diamond packs already delivered, so that a pack is never delivered twice;</li>
+        <li>your settings: graphics quality, speed units, steering, sensitivity and sound volumes.</li>
+      </ul>
+      <p>This information stays on your device. The game has no user accounts, and we do not send your save to any server or receive it ourselves.</p>
+      <p>If you choose tilt steering, the game reads your phone's motion sensors to steer the bike. These readings are used only while you play and are never stored or sent anywhere.</p>
 
-<h2>Children</h2>
-<p>Apex Rider is not directed at children under the age of 13, and we do not knowingly collect personal information from children under 13. If you believe a child has used the game and that personal information was collected through ads, contact us and we will help.</p>
+      <h2 id="advertising">Advertising (Google AdMob)</h2>
+      <p>The game shows ads through <strong>Google AdMob</strong>, a service of Google LLC. Ads appear in two ways: video ads that you choose to watch for a reward (to revive after a crash, or for free cash and diamonds), and occasional full-screen ads between rides. Buying <strong>Remove Ads</strong> or the <strong>VIP Bundle</strong> turns off the ads between rides. To show, measure and improve ads, and to prevent fraud, the Google Mobile Ads SDK in the game may collect and share with Google:</p>
+      <ul>
+        <li>your device's advertising ID;</li>
+        <li>device and app information, such as device model, operating system version, app version and language;</li>
+        <li>your IP address and the approximate location derived from it;</li>
+        <li>information about the ads you see and how you interact with them, such as impressions, taps and video completions;</li>
+        <li>diagnostic information, such as crash and performance data for the ads SDK.</li>
+      </ul>
+      <p>Google uses this information as described in its policies:</p>
+      <ul>
+        <li><a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a></li>
+        <li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
+        <li><a href="https://policies.google.com/technologies/ads">How Google uses advertising data</a></li>
+      </ul>
+      <p>Watching a reward video is always your choice. It plays only when you tap the button that offers it, and the reward is given when the video is complete.</p>
 
-<h2>Sharing and selling</h2>
-<p>We do not sell your personal information. Apart from the advertising information that Google AdMob collects and the purchase information exchanged with Google Play, as described above, the game does not share data with anyone.</p>
+      <h2 id="your-consent-and-choices">Your consent and choices</h2>
+      <ul>
+        <li><strong>European Economic Area, UK and Switzerland:</strong> the first time you open the game, Google's consent message asks whether you agree to personalised ads. If you decline, Google may still show ads that are not personalised, using limited data.</li>
+        <li><strong>Changing your choice:</strong> where this applies, you can change it at any time with the <strong>Privacy options</strong> button in the game's Settings.</li>
+        <li><strong>Ad personalisation on your device:</strong> you can reset your advertising ID or opt out of personalised ads in your phone's settings (Settings &gt; Google &gt; Ads, or Settings &gt; Privacy &gt; Ads, depending on your device).</li>
+        <li><strong>Deleting your data:</strong> to delete your game progress, use <strong>Reset progress</strong> in the game's Settings, or uninstall the game. Purchases you own stay with your Google account and come back if you reinstall. Data held by Google for advertising and purchases is managed through your Google account and device settings.</li>
+      </ul>
 
-<h2>Security</h2>
-<p>Your save stays on your device and is protected by your device's own security. Information exchanged with Google for advertising and purchases is encrypted in transit.</p>
+      <h2 id="in-app-purchases">In-app purchases</h2>
+      <p>The game sells optional items for real money: the VIP Bundle, Double Cash, Remove Ads, Extra Revive and diamond packs. All payments are made through <strong>Google Play Billing</strong>, a service of Google LLC, and are covered by the <a href="https://play.google.com/about/play-terms/">Google Play Terms of Service</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+      <ul>
+        <li>We never receive your name, email address, card or other payment details.</li>
+        <li>Google Play tells the game which item was bought and gives it a purchase record (an order token signed by Google). The game checks that signature on your device, delivers the item, and then confirms the purchase with Google Play. Nothing is sent to our own servers.</li>
+        <li>Items you keep (VIP, Double Cash, Remove Ads, Extra Revive) are tied to your Google account, so the game restores them automatically, or with <strong>Restore purchases</strong> in the store, after a reinstall or on a new device.</li>
+        <li>Diamonds are used up when you spend them and are not restored if you reset your progress or uninstall the game.</li>
+        <li>Refunds are handled by Google Play under its refund policy.</li>
+      </ul>
 
-<h2>Changes to this policy</h2>
-<p>We may update this policy when the game changes, for example if new services are added. The effective date above shows when it last changed. Continuing to use the game after a change means you accept the updated policy.</p>
+      <h2 id="children">Children</h2>
+      <p>Apex Rider is not directed at children under the age of 13, and we do not knowingly collect personal information from children under 13. If you believe a child has used the game and that personal information was collected through ads, contact us and we will help.</p>
 
-<h2>Contact</h2>
-<p>Questions about this policy or your data: <a href="mailto:hscgames.support@gmail.com">hscgames.support@gmail.com</a></p>
+      <h2 id="sharing-and-selling">Sharing and selling</h2>
+      <p>We do not sell your personal information. Apart from the advertising information that Google AdMob collects and the purchase information exchanged with Google Play, as described above, the game does not share data with anyone.</p>
+
+      <h2 id="security">Security</h2>
+      <p>Your save stays on your device and is protected by your device's own security. Information exchanged with Google for advertising and purchases is encrypted in transit.</p>
+
+      <h2 id="changes-to-this-policy">Changes to this policy</h2>
+      <p>We may update this policy when the game changes, for example if new services are added. The effective date above shows when it last changed. Continuing to use the game after a change means you accept the updated policy.</p>
+
+      <h2 id="contact">Contact</h2>
+      <p>Questions about this policy or your data: <a href="mailto:hscgames.support@gmail.com">hscgames.support@gmail.com</a></p>
+    </article>
+  </div>
 </main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 HSCGames. Independent mobile games for Android.</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="privacy-policy.html" aria-current="page">Privacy Policy</a></li>
+        <li><a href="terms-of-service.html">Terms of Service</a></li>
+        <li><a href="mailto:hscgames.support@gmail.com">hscgames.support@gmail.com</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>
